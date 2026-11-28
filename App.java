@@ -4,6 +4,9 @@ public class App {
 
     public static void main(String[] args) {
 
+        // Create SQLite database tables
+        DatabaseSetup.createTables();
+
         SwingUtilities.invokeLater(() -> {
 
             // Create application window
