@@ -7,9 +7,8 @@ public class Account {
     private String branch;
 
     // Constructor with database ID and account type
-    public Account(int accountID, String accountNumber,
-                   String accountType, double balance,
-                   String branch) {
+    public Account(int accountID, String accountNumber, String accountType, double balance,  String branch) {
+        
         this.accountID = accountID;
         this.accountNumber = accountNumber;
         this.accountType = accountType;
@@ -18,14 +17,12 @@ public class Account {
     }
 
     // Constructor with database ID
-    public Account(int accountID, String accountNumber,
-                   double balance, String branch) {
+    public Account(int accountID, String accountNumber, double balance, String branch) {
         this(accountID, accountNumber, "", balance, branch);
     }
 
     // Original constructor
-    public Account(String accountNumber, double balance,
-                   String branch) {
+    public Account(String accountNumber, double balance, String branch) {
         this(-1, accountNumber, "", balance, branch);
     }
 
