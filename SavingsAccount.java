@@ -7,7 +7,9 @@ public class SavingsAccount extends Account implements InterestCalculate {
         super(accountNumber, balance, branch);
     }
 
+    @Override
     public double calculateInterest() {
-        return getBalance() * interestRate;
+        return getBalance() * (interestRate / 100);
     }
 }
+
