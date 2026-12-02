@@ -22,7 +22,7 @@ public class App {
             // Display login screen
             frame.setContentPane(loginView);
 
-            frame.setSize(500, 450);
+            frame.setSize(500, 550);
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setLocationRelativeTo(null);
             frame.setResizable(false);
