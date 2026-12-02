@@ -1,3 +1,4 @@
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
@@ -8,6 +9,7 @@ public class AccountView extends JPanel {
     private JTextField amountField;
     private JButton depositButton;
     private JButton withdrawButton;
+    private JButton interestButton;
     private JComboBox<Account> accountSelector;
 
     public AccountView() {
@@ -39,12 +41,15 @@ public class AccountView extends JPanel {
 
         depositButton = new JButton("Deposit");
         withdrawButton = new JButton("Withdraw");
+        interestButton = new JButton("Calculate Interest");
 
         depositButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         withdrawButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+        interestButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         depositButton.setMaximumSize(new Dimension(250, 40));
         withdrawButton.setMaximumSize(new Dimension(250, 40));
+        interestButton.setMaximumSize(new Dimension(250, 40));
 
         panel.add(title);
         panel.add(Box.createVerticalStrut(20));
@@ -58,6 +63,8 @@ public class AccountView extends JPanel {
         panel.add(depositButton);
         panel.add(Box.createVerticalStrut(12));
         panel.add(withdrawButton);
+        panel.add(Box.createVerticalStrut(12));
+        panel.add(interestButton);
 
         add(panel);
     }
@@ -94,5 +101,9 @@ public class AccountView extends JPanel {
 
     public JButton getWithdrawButton() {
         return withdrawButton;
+    }
+
+    public JButton getInterestButton() {
+        return interestButton;
     }
 }
