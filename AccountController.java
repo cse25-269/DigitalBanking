@@ -1,3 +1,4 @@
+
 import javax.swing.*;
 import java.util.List;
 
@@ -15,6 +16,7 @@ public class AccountController {
 
         accountView.getDepositButton().addActionListener(e -> deposit());
         accountView.getWithdrawButton().addActionListener(e -> withdraw());
+        accountView.getInterestButton().addActionListener(e -> calculateInterest());
 
         accountView.getAccountSelector().addActionListener(e -> {
             updateDisplayedBalance();
@@ -124,6 +126,62 @@ public class AccountController {
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(accountView,
                 "Please enter a valid number.");
+        }
+    }
+
+    private void calculateInterest() {
+
+        Account account = accountView.getSelectedAccount();
+
+        if (account == null) {
+            JOptionPane.showMessageDialog(accountView,
+                "Please select an account.");
+            return;
+        }
+
+        String accountType = account.getAccountType();
+
+        if (!accountType.equalsIgnoreCase("SavingsAccount")
+                && !accountType.equalsIgnoreCase("Savings")
+                && !accountType.equalsIgnoreCase("InvestmentAccount")
+                && !accountType.equalsIgnoreCase("Investment")) {
+
+            JOptionPane.showMessageDialog(accountView,
+                "This account does not earn interest.");
+            return;
+        }
+
+        double oldBalance = account.getBalance();
+
+        double rate;
+
+        if (accountType.equalsIgnoreCase("InvestmentAccount")
+                || accountType.equalsIgnoreCase("Investment")) {
+            rate = 5.0;
+        } else {
+            rate = 0.05;
+        }
+
+        double interest = oldBalance * rate / 100;
+        double newBalance = oldBalance + interest;
+
+        if (accountDAO.updateBalance(
+                account.getAccountNumber(), newBalance)) {
+
+            account.setBalance(newBalance);
+            accountView.setBalance(newBalance);
+
+            JOptionPane.showMessageDialog(accountView,
+                String.format(
+                    "Interest paid successfully!\n\n"
+                    + "Interest: BWP %.2f\n"
+                    + "New Balance: BWP %.2f",
+                    interest, newBalance
+                ));
+
+        } else {
+            JOptionPane.showMessageDialog(accountView,
+                "Interest payment failed. Please try again.");
         }
     }
 }
