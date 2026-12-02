@@ -128,6 +128,33 @@ public class AccountDAO {
             return false;
         }
     }
+    
+public boolean payInterest(String accountNumber) {
+
+    Account account = getAccount(accountNumber);
+
+    if (account == null) {
+        return false;
+    }
+
+    double rate;
+
+    if (account.getAccountType().equalsIgnoreCase("InvestmentAccount")) {
+        rate = 5.0;
+    } 
+    else if (account.getAccountType().equalsIgnoreCase("SavingsAccount")) {
+        rate = 0.05;
+    } 
+    else {
+        return false;
+    }
+
+    double interest = account.getBalance() * (rate / 100);
+    double newBalance = account.getBalance() + interest;
+
+    return updateBalance(accountNumber, newBalance);
+}
+
 
     // 5. Delete Account
     public boolean deleteAccount(String accountNumber) {
